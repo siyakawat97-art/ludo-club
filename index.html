@@ -4,106 +4,122 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LUDO CLUB</title>
+<title>Ludo Club</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#101326;
- color:white;
-}
-header{
- background:#191e38;
- padding:20px;
- display:flex;
- justify-content:space-between;
- align-items:center;
-}
-.logo{font-size:25px;font-weight:bold;color:#ffc928}
-button{
- background:#ffc928;
- color:#151515;
- border:0;
- padding:12px 20px;
- border-radius:8px;
- font-weight:bold;
-}
-.hero{text-align:center;padding:45px 15px}
-.hero h1{font-size:34px;color:#ffc928}
-.hero p{color:#ccc}
-.container{padding:15px;max-width:700px;margin:auto}
-.card{
- background:#1c2342;
- padding:20px;
- border-radius:14px;
- margin:15px 0;
- border:1px solid #343d66;
-}
-.card h3{color:#ffc928}
-.stats{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
-}
-.stat{
- background:#252d50;
- padding:20px;
- text-align:center;
- border-radius:12px;
-}
-.stat strong{font-size:25px;color:#ffc928}
-footer{text-align:center;padding:25px;color:#aaa}
+body{margin:0;background:#10052f;color:white;font-family:Arial,sans-serif}
+header{background:#26066b;padding:18px;text-align:center;border-bottom:2px solid gold}
+header h1{color:#ffdc28;font-size:30px;margin:5px}
+nav{display:flex;overflow-x:auto;gap:10px;padding:12px;background:#1b0750}
+nav button{background:#42129a;color:white;border:1px solid gold;padding:12px;border-radius:10px;white-space:nowrap}
+main{padding:18px}
+.hero{text-align:center;background:linear-gradient(135deg,#4b08a8,#12034a);padding:28px 15px;border-radius:18px}
+.hero h2{font-size:30px;color:#ffdf36}
+.btn{background:#ffca18;color:#24004f;border:0;padding:13px 24px;border-radius:12px;font-weight:bold;margin:8px}
+.card{background:#280b65;border:1px solid #8c50ff;border-radius:15px;padding:18px;margin:15px 0}
+h2{color:#ffd52a}
+input{width:100%;padding:14px;margin:10px 0;border-radius:9px;border:0;font-size:16px}
+.action{background:#16cf57;color:#061d09;border:0;padding:13px;border-radius:10px;width:100%;font-size:17px;font-weight:bold}
+section{display:none}
+#home{display:block}
 </style>
 </head>
 <body>
 <header>
- <div class="logo">🎲 LUDO CLUB</div>
- <button onclick="alert('Login feature coming soon!')">LOGIN</button>
+<h1>👑 LUDO CLUB 🎲</h1>
+<p>Play Ludo • Join Tournaments • Win Rewards</p>
 </header>
 
-<section class="hero">
- <h1>WELCOME TO LUDO CLUB</h1>
- <p>Play Ludo • Join Tournaments • Enjoy Gaming</p>
- <button onclick="document.getElementById('games').scrollIntoView()">PLAY NOW</button>
+<nav>
+<button onclick="show('home')">🏠 Home</button>
+<button onclick="show('tournament')">🏆 Tournament</button>
+<button onclick="show('wallet')">💰 Wallet</button>
+<button onclick="show('redeem')">🎁 Redeem</button>
+<button onclick="show('history')">📋 History</button>
+<button onclick="show('profile')">👤 Profile</button>
+</nav>
+
+<main>
+<section id="home">
+<div class="hero">
+<h2>PLAY LUDO & WIN!</h2>
+<p>Welcome to Ludo Club</p>
+<h1>🎲 👑 🎲</h1>
+<button class="btn" onclick="show('tournament')">PLAY NOW</button>
+</div>
+<div class="card">
+<h2>🏆 Tournaments</h2>
+Join exciting Ludo tournaments.
+</div>
+<div class="card">
+<h2>🎁 Daily Bonus</h2>
+Come back every day for rewards!
+</div>
 </section>
 
-<div class="container">
- <div class="stats">
-  <div class="stat">
-   <strong>24/7</strong>
-   <p>Gaming</p>
-  </div>
-  <div class="stat">
-   <strong>100%</strong>
-   <p>Entertainment</p>
-  </div>
- </div>
-
- <h2 id="games">🎮 Available Games</h2>
-
- <div class="card">
-  <h3>🎲 Classic Ludo</h3>
-  <p>Enjoy classic Ludo with friends.</p>
-  <button onclick="alert('Coming Soon!')">PLAY</button>
- </div>
-
- <div class="card">
-  <h3>🏆 Ludo Tournament</h3>
-  <p>Join exciting free tournaments.</p>
-  <button onclick="alert('Tournament registration coming soon!')">JOIN NOW</button>
- </div>
-
- <div class="card">
-  <h3>👤 Player Panel</h3>
-  <p>Player registration and login.</p>
-  <button onclick="alert('Player panel coming soon!')">OPEN PANEL</button>
- </div>
+<section id="tournament">
+<div class="card">
+<h2>🏆 Tournaments</h2>
+<p>Available tournaments will appear here.</p>
+<button class="action" onclick="alert('Tournament registration coming soon!')">Join Tournament</button>
 </div>
+</section>
 
-<footer>
- <p>© 2026 LUDO CLUB</p>
- <p>Play Fair • Have Fun</p>
-</footer>
+<section id="wallet">
+<div class="card">
+<h2>💰 My Wallet</h2>
+<h1 id="balance">🪙 1000 Coins</h1>
+<p>Demo coins only. No cash value.</p>
+</div>
+</section>
+
+<section id="redeem">
+<div class="card">
+<h2>🎁 Redeem Code</h2>
+<p>Enter your code to collect demo coins.</p>
+<input id="code" placeholder="Enter Redeem Code">
+<button class="action" onclick="redeem()">REDEEM NOW</button>
+<p id="message"></p>
+</div>
+</section>
+
+<section id="history">
+<div class="card">
+<h2>📋 Match History</h2>
+<p>Your match history will appear here.</p>
+</div>
+</section>
+
+<section id="profile">
+<div class="card">
+<h2>👤 My Profile</h2>
+<p>Player: Guest</p>
+<p>Account: Demo</p>
+</div>
+</section>
+</main>
+
+<script>
+let coins=1000;
+let used=[];
+function show(id){
+document.querySelectorAll('main section').forEach(s=>s.style.display='none');
+document.getElementById(id).style.display='block';
+}
+function redeem(){
+let c=document.getElementById('code').value.trim().toUpperCase();
+let msg=document.getElementById('message');
+if(c==='WELCOME100'&&!used.includes(c)){
+coins+=100;
+used.push(c);
+document.getElementById('balance').innerText='🪙 '+coins+' Coins';
+msg.innerText='🎉 Congratulations! 100 Coins Added!';
+}else if(used.includes(c)){
+msg.innerText='This code has already been used!';
+}else{
+msg.innerText='Invalid Redeem Code!';
+}
+}
+</script>
 </body>
 </html>

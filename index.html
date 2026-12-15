@@ -13,3 +13,23 @@ inputmode="numeric"
 placeholder="Enter 10 digit number"
 >
 </div>
+
+<button id="sendOtp" type="button" onclick="sendOTP()">
+  Send OTP
+</button>
+
+<div id="recaptcha-container"></div>
+<p id="otpMessage"></p>
+
+<div id="otpSection" style="display:none;">
+  <input
+    id="otp"
+    type="text"
+    maxlength="6"
+    inputmode="numeric"
+    placeholder="Enter 6 digit OTP"
+  >
+  <button type="button" onclick="verifyOTP()">
+    Verify OTP
+  </button>
+</div>

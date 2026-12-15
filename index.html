@@ -119,3 +119,46 @@ async function verifyOTP() {
   }
 }
 </script>
+
+<div id="dashboard" style="display:none;padding:20px;background:#160b2e;color:white;min-height:100vh;border-radius:12px;">
+  <h1>🎲 LUDO CLUB</h1>
+  <h2>Welcome Player!</h2>
+  <p id="playerNumber"></p>
+
+  <div style="background:#48208b;padding:20px;border-radius:12px;">
+    <h3>My Wallet</h3>
+    <h1>₹0.00</h1>
+    <p>Available Balance</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;">
+    <button onclick="alert('Deposit coming soon')">Add Money</button>
+    <button onclick="alert('Withdrawal coming soon')">Withdraw</button>
+    <button onclick="alert('Tournament coming soon')">Tournament</button>
+    <button onclick="alert('Profile coming soon')">My Profile</button>
+    <button onclick="alert('Support coming soon')">Live Support</button>
+  </div>
+
+  <button onclick="auth.signOut()" style="margin-top:25px;">Logout</button>
+</div>
+
+<script>
+auth.onAuthStateChanged(function(user) {
+  const dashboard = document.getElementById("dashboard");
+
+  if (user) {
+    dashboard.style.display = "block";
+    document.getElementById("playerNumber").textContent =
+      "Mobile: " + (user.phoneNumber || "");
+
+    document.getElementById("phone").parentElement.style.display = "none";
+    document.getElementById("sendOtp").style.display = "none";
+    document.getElementById("recaptcha-container").style.display = "none";
+    document.getElementById("otpSection").style.display = "none";
+    document.getElementById("otpMessage").style.display = "none";
+  } else {
+    dashboard.style.display = "none";
+  }
+});
+</script>
+

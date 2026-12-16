@@ -1,1 +1,298 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101526">
+<title>Ludo Club - Play Together</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#0b1020;color:#fff;
+ font-family:Arial,sans-serif;
+ min-height:100vh
+}
+.app{max-width:480px;margin:auto;padding:18px 15px 90px}
+header{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:25px
+}
+.logo{font-size:23px;font-weight:900;color:#f7c957}
+.profile-btn{
+ width:42px;height:42px;border-radius:50%;
+ border:1px solid #53617b;background:#202b43;
+ color:white;font-size:19px
+}
+.page{display:none}
+.page.active{display:block}
+h1{font-size:25px;margin:12px 0}
+h2{font-size:18px;margin:22px 0 12px}
+.muted{color:#9eabc1;font-size:13px}
+.wallet{
+ background:linear-gradient(130deg,#294c79,#17243d);
+ border:1px solid #49648b;border-radius:20px;
+ padding:20px;margin:18px 0
+}
+.balance{font-size:32px;font-weight:bold;margin:12px 0}
+.buttons{display:flex;gap:10px}
+button{cursor:pointer}
+.action{
+ flex:1;padding:13px;border:0;border-radius:10px;
+ background:#f5c451;color:#251b08;font-weight:bold
+}
+.secondary{
+ background:#293953;color:white
+}
+.grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:12px
+}
+.card{
+ background:#172137;border:1px solid #2b3851;
+ border-radius:16px;padding:16px
+}
+.emoji{font-size:30px;margin-bottom:10px}
+.card p{font-size:12px;color:#9eabc1;margin-top:7px}
+.card button{
+ margin-top:13px;padding:10px;border:0;
+ border-radius:9px;background:#304b72;color:white
+}
+.quick{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:8px
+}
+.quick button{
+ background:#172137;border:1px solid #2b3851;
+ border-radius:12px;color:white;padding:12px 3px;
+ font-size:11px
+}
+.quick span{display:block;font-size:21px;margin-bottom:7px}
+.panel{
+ background:#172137;border:1px solid #2b3851;
+ border-radius:15px;padding:16px;margin:12px 0
+}
+.item{
+ display:flex;justify-content:space-between;
+ padding:14px 0;border-bottom:1px solid #303b50;
+ font-size:14px
+}
+.item:last-child{border:0}
+input{
+ width:100%;padding:13px;margin:9px 0 16px;
+ background:#0e1729;color:white;
+ border:1px solid #38465e;border-radius:10px
+}
+.full{
+ width:100%;padding:13px;border:0;
+ border-radius:10px;background:#f5c451;
+ color:#201806;font-weight:bold
+}
+.bottom{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#111a2c;border-top:1px solid #303b50;
+ display:flex;justify-content:center
+}
+.nav{
+ width:100%;max-width:480px;display:flex;
+ justify-content:space-around;padding:12px 2px
+}
+.nav button{
+ background:none;border:0;color:#9eabc1;font-size:11px
+}
+.nav button span{display:block;font-size:20px;margin-bottom:5px}
+.nav button.active{color:#f5c451}
+.notice{
+ padding:12px;border-radius:10px;
+ background:#292719;color:#e9d28b;
+ font-size:12px;line-height:1.5;margin-top:20px
+}
+.empty{text-align:center;padding:30px;color:#9eabc1}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+ <div class="logo">👑 LUDO CLUB</div>
+ <button class="profile-btn" onclick="openPage('profile')">P</button>
+</header>
+
+<!-- HOME -->
+<section id="home" class="page active">
+ <p class="muted">WELCOME TO LUDO CLUB</p>
+ <h1>Let's Play Together!</h1>
+
+ <div class="wallet">
+  <p class="muted">GAME COIN BALANCE</p>
+  <div class="balance">0 Coins</div>
+  <div class="buttons">
+   <button class="action" onclick="openPage('wallet')">My Wallet</button>
+   <button class="action secondary" onclick="openPage('history')">History</button>
+  </div>
+ </div>
+
+ <h2>Choose Your Game</h2>
+ <div class="grid">
+  <div class="card">
+   <div class="emoji">🎲</div>
+   <b>Classic Ludo</b>
+   <p>Play with friends using room codes.</p>
+   <button onclick="openPage('matches')">Play Now</button>
+  </div>
+  <div class="card">
+   <div class="emoji">🏆</div>
+   <b>Tournaments</b>
+   <p>Join community tournaments.</p>
+   <button onclick="openPage('matches')">Explore</button>
+  </div>
+ </div>
+
+ <h2>Quick Services</h2>
+ <div class="quick">
+  <button onclick="openPage('wallet')"><span>🪙</span>Wallet</button>
+  <button onclick="openPage('refer')"><span>🎁</span>Refer</button>
+  <button onclick="openPage('kyc')"><span>🪪</span>KYC</button>
+  <button onclick="openPage('support')"><span>💬</span>Support</button>
+ </div>
+
+ <div class="notice">
+  Ludo Club account and game services will be activated
+  after secure backend integration.
+ </div>
+</section>
+
+<!-- WALLET -->
+<section id="wallet" class="page">
+ <h1>My Wallet</h1>
+ <div class="panel">
+  <p class="muted">GAME COINS</p>
+  <div class="balance">0 Coins</div>
+  <p class="muted">Non-withdrawable game coins.</p>
+ </div>
+ <div class="panel">
+  <div class="item"><b>Coin Balance</b><span>0</span></div>
+  <div class="item"><b>Deposit History</b><span>—</span></div>
+  <div class="item"><b>Coin History</b><span>—</span></div>
+ </div>
+</section>
+
+<!-- MATCHES -->
+<section id="matches" class="page">
+ <h1>Matches</h1>
+ <div class="panel">
+  <div class="empty">
+   <div style="font-size:45px">🎲</div>
+   <h3>No Matches Available</h3>
+   <p class="muted">New matches will appear here.</p>
+  </div>
+ </div>
+ <div class="panel">
+  <h3>Join by Room Code</h3>
+  <input id="roomCode" placeholder="Enter Room Code">
+  <button class="full" onclick="alert('Room service backend is not connected yet.')">
+   Join Match
+  </button>
+ </div>
+</section>
+
+<!-- HISTORY -->
+<section id="history" class="page">
+ <h1>My History</h1>
+ <div class="panel">
+  <div class="empty">No activity yet.</div>
+ </div>
+</section>
+
+<!-- REFER -->
+<section id="refer" class="page">
+ <h1>Refer & Earn</h1>
+ <div class="panel">
+  <div class="emoji">🎁</div>
+  <h2>Invite Your Friends</h2>
+  <p class="muted">Your referral code will be created after registration.</p>
+ </div>
+</section>
+
+<!-- KYC -->
+<section id="kyc" class="page">
+ <h1>KYC Verification</h1>
+ <div class="panel">
+  <div class="emoji">🪪</div>
+  <h3>Identity Verification</h3>
+  <p class="muted">
+   Aadhaar verification will be connected through an
+   authorized KYC provider with user consent.
+  </p>
+  <div class="item"><b>KYC Status</b><span>Not Verified</span></div>
+ </div>
+</section>
+
+<!-- SUPPORT -->
+<section id="support" class="page">
+ <h1>Customer Support</h1>
+ <div class="panel">
+  <div class="emoji">💬</div>
+  <h3>How can we help?</h3>
+  <p class="muted">Support service will be connected to the server.</p>
+ </div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="page">
+ <h1>My Profile</h1>
+ <div class="panel">
+  <div class="item"><b>Player ID</b><span>Not Registered</span></div>
+  <div class="item"><b>Mobile</b><span>Not Verified</span></div>
+  <div class="item"><b>KYC</b><span>Pending</span></div>
+ </div>
+ <div class="panel">
+  <h3>Mobile Login</h3>
+  <p class="muted">Enter your mobile number to start registration.</p>
+  <input type="tel" id="mobile" placeholder="+91 Mobile Number">
+  <button class="full" onclick="alert('Firebase OTP service needs configuration.')">
+   Continue with OTP
+  </button>
+ </div>
+</section>
+
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+<div class="bottom">
+ <div class="nav">
+  <button class="active" data-page="home" onclick="openPage('home')">
+   <span>⌂</span>Home
+  </button>
+  <button data-page="matches" onclick="openPage('matches')">
+   <span>🎲</span>Matches
+  </button>
+  <button data-page="wallet" onclick="openPage('wallet')">
+   <span>◈</span>Wallet
+  </button>
+  <button data-page="history" onclick="openPage('history')">
+   <span>▤</span>History
+  </button>
+  <button data-page="profile" onclick="openPage('profile')">
+   <span>●</span>Profile
+  </button>
+ </div>
+</div>
+
+<script>
+function openPage(page){
+ document.querySelectorAll('.page').forEach(p=>{
+  p.classList.remove('active');
+ });
+ document.getElementById(page).classList.add('active');
+
+ document.querySelectorAll('.nav button').forEach(b=>{
+  b.classList.toggle('active',b.dataset.page===page);
+ });
+ window.scrollTo(0,0);
+}
+</script>
+
+</body>
+</html>
